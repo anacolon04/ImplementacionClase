@@ -1,0 +1,70 @@
+import kotlin.math.sqrt
+import kotlin.math.pow
+
+// Clase de un punto en el plano cartesiano 2D
+class Punto(val x: Double, val y: Double) {
+    
+    // Constructor secundario, no recibe ningún parámetro, se inicializa a la posición 0.0
+    constructor() : this(0.0, 0.0)
+    
+    // Función para mover un punto
+    fun mover(nuevaX: Double, nuevaY: Double): Punto {
+        return Punto(nuevaX, nuevaY)
+    }
+    
+    // Función para calcular la distancia entre dos puntos
+    fun distancia(punto: Punto): Double {
+        val distanciaX = punto.x - this.x
+        val distanciaY = punto.y - this.y
+        return sqrt(distanciaX.pow(2) + distanciaY.pow(2))
+    }
+    
+    // Sobrecarga del operador +
+    operator fun plus(punto: Punto): Punto {
+        return Punto(this.x + punto.x, this.y + punto.y)
+    }
+    
+    // Sobrecarga del operador -
+    operator fun minus(punto: Punto): Punto {
+        return Punto(this.x - punto.x, this.y - punto.y)
+    }
+    
+    // Implementación del método equals
+    override fun equals(other: Any?): Boolean {
+        if (other !is Punto) return false
+        return this.x == other.x && this.y == other.y
+    }
+}
+
+fun main() {
+    var p1 = Punto(3.0, 5.0)
+    val p2 = Punto(7.0, 9.0)
+    // Usamos el constructor secundario
+    val origen = Punto()
+    
+    println("Punto 1: (${p1.x}, ${p1.y})")
+    println("Punto 2: (${p2.x}, ${p2.y})")
+    println("Origen: (${origen.x}, ${origen.y})")
+    println()
+    
+    // Cambiamos el valor de p1 con la funcion mover
+    p1 = p1.mover(4.0, 8.0)
+    println("Punto 1 movido a: (${p1.x}, ${p1.y})")
+    println()
+    
+    val distancia = p1.distancia(p2)
+    println("Distancia entre el Punto 1 y el Punto2: $distancia")
+    println()
+    
+    val suma = p1 + p2
+    println("Punto 1 + Punto 2 = (${suma.x}, ${suma.y})")
+    
+    val resta = p2 - p1
+    println("Punto 2 - Punto 1 = (${resta.x}, ${resta.y})")
+    println()
+    
+    val p3 = Punto(7.0, 9.0)
+    println("Punto 3: (${p3.x}, ${p3.y})")
+    println("¿El Punto 1 es igual al Punto 3? ${p1 == p3}")
+    println("¿El Punto 2 es igual al Punto 3? ${p2 == p3}")
+}
